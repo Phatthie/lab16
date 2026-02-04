@@ -32,3 +32,36 @@ int main(){
 	findColSum(dPtr,sum2,N,M); 
 	showData(sum2,1,M);
 }
+
+void showData(double *p,int N,int M){
+    cout << fixed << setprecision(2);
+    for(int i = 0; i < N*M; i++){
+        cout << p[i];
+        if((i+1)%M ==0) cout << endl;
+        else cout << " ";
+    }
+}
+
+void randData(double *p,int N,int M){
+    for(int i = 0; i < N*M; i++){
+        p[i] = (double) rand() / RAND_MAX;
+    }
+}
+
+void findRowSum(const double *p,double *q,int N,int M){
+    for(int i=0;i<N;i++){
+        q[i]=0;
+        for(int j=0;j<M;j++){
+            q[i] += p[i*M +j];
+        }
+    }
+}
+
+void findColSum(const double *p,double *q,int N,int M){
+    for(int i=0;i<M;i++){
+        q[i]=0;
+        for(int j=0;j<N;j++){
+            q[i] += p[j*M +i];
+        }
+    }
+}
